@@ -1,0 +1,20 @@
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+
+# Java
+target/
+*.class
+
+# Python
+__pycache__/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
