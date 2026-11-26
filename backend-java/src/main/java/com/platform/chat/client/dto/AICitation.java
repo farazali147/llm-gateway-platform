@@ -1,0 +1,10 @@
+package com.platform.chat.client.dto;
+
+public record AICitation(
+        String evidence_id,
+        String doc_id,
+        String chunk_id,
+        String source_type,
+        String title
+) {
+}
