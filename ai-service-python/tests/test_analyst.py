@@ -13,6 +13,7 @@ from app.agents.analyst.schemas import (
     AnalystStatus,
 )
 from app.agents.analyst.service import AnalystInputError, AnalystService
+from app.agents.investigator.model import AgentModelError
 from app.agents.investigator.schemas import (
     EvidenceItem,
     Finding,
@@ -196,3 +197,68 @@ def test_analyst_endpoint_uses_injected_service():
     assert response.status_code == 200
     assert response.json()["investigator_run_id"] == "investigator-1"
     assert response.json()["citations"][0]["doc_id"] == "doc-1"
+
+
+class _FakeModelWithErrors:
+    """Raises AgentModelError on specified call numbers, succeeds otherwise."""
+
+    def __init__(self, raise_on: set[int], error: AgentModelError, fallback: AnalystDraft | None = None):
+        self.raise_on = raise_on
+        self.error = error
+        self.fallback = fallback or AnalystDraft(
+            answer="Recovered answer after error.",
+            key_points=[
+                AnalystKeyPoint(
+                    statement="Recovered.",
+                    basis="directly_supported",
+                    evidence_ids=["doc-1::chunk-1"],
+                )
+            ],
+        )
+        self.calls = 0
+
+    async def generate_json(self, prompt: str, schema: type[BaseModel]) -> BaseModel:
+        self.calls += 1
+        if self.calls in self.raise_on:
+            raise self.error
+        return self.fallback
+
+
+@pytest.mark.asyncio
+async def test_transient_quota_error_on_first_call_retried_and_completed():
+    model = _FakeModelWithErrors(
+        raise_on={1},
+        error=AgentModelError("quota", category="QUOTA"),
+    )
+    response = await AnalystService(model).analyze("What is known?", _report())
+
+    assert response.status == AnalystStatus.COMPLETED
+    assert response.model_calls_used == 2
+    assert model.calls == 2
+    assert len(response.citations) >= 1
+
+
+@pytest.mark.asyncio
+async def test_quota_exhaustion_on_all_calls_returns_failed():
+    model = _FakeModelWithErrors(
+        raise_on={1, 2},
+        error=AgentModelError("quota exhausted", category="QUOTA"),
+    )
+    response = await AnalystService(model).analyze("What is known?", _report())
+
+    assert response.status == AnalystStatus.FAILED
+    assert response.model_calls_used == 2
+    assert any("QUOTA" in event.detail for event in response.trace)
+
+
+@pytest.mark.asyncio
+async def test_parse_error_on_all_calls_returns_failed():
+    model = _FakeModelWithErrors(
+        raise_on={1, 2},
+        error=AgentModelError("parse failure", category="PARSE"),
+    )
+    response = await AnalystService(model).analyze("What is known?", _report())
+
+    assert response.status == AnalystStatus.FAILED
+    assert response.model_calls_used == 2
+    assert any("PARSE" in event.detail for event in response.trace)

@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     rerank_candidate_k: int = 40
 
     gemini_api_key: str = ""
-    gemini_model_name: str = "gemini-3.6-flash"
+    gemini_model_name: str = "gemini-3.5-flash-lite"
 
     internal_service_key: str = ""
 

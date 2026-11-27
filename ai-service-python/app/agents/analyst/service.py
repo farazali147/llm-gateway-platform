@@ -4,7 +4,7 @@ import asyncio
 import time
 import uuid
 
-from app.agents.investigator.model import AgentModel
+from app.agents.investigator.model import AgentModel, AgentModelError
 from app.agents.investigator.schemas import (
     EvidenceItem,
     InvestigationStatus,
@@ -143,10 +143,17 @@ class AnalystService:
             for item in evidence.values()
         )
         prompt = (
-            "Return JSON matching the requested schema. Answer only from the supplied "
-            "investigation evidence. Label conclusions as inference when they combine "
-            "evidence. Preserve conflicts and identify missing information. Use only "
-            "the supplied evidence IDs; do not invent citations or identifiers.\n"
+            "Return a JSON object with exactly these fields:\n"
+            "  answer (string, 1-6000 chars): a grounded synthesis answer\n"
+            "  key_points (array of objects, max 10): each object has:\n"
+            "    statement (string): a key finding\n"
+            "    basis (string): exactly 'directly_supported' or 'inference'\n"
+            "    evidence_ids (array of strings): IDs from the evidence list below\n"
+            "  evidence_gaps (array of strings, max 10): missing information\n"
+            "Answer only from the supplied investigation evidence. Use only the supplied "
+            "evidence IDs from the list below; do not invent identifiers. Label conclusions "
+            "as 'inference' when they combine evidence. Preserve conflicts and identify "
+            "missing information.\n"
             f"Question: {report.question}\n"
             f"Investigator status: {report.status.value}\n"
             f"Findings: {report.findings}\n"
@@ -188,10 +195,15 @@ class AnalystService:
             except Exception as exc:
                 last_error = exc
                 if attempt == 0:
-                    prompt += "\nCorrect the previous output and return only valid JSON."
+                    prompt += (
+                        "\nReturn only the JSON object. The 'basis' field in each key_point "
+                        "must be exactly 'directly_supported' or 'inference'. "
+                        "Only use evidence_ids that appear in the evidence list above."
+                    )
 
         duration_ms = int((time.perf_counter() - started) * 1000)
-        trace.append(_trace("analysis_failed"))
+        category = getattr(last_error, "category", type(last_error).__name__ if last_error else "UNKNOWN")
+        trace.append(_trace("analysis_failed", category))
         return AnalystResponse(
             run_id=analysis_run_id,
             investigator_run_id=report.run_id,

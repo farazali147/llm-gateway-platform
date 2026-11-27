@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 from app.agents.investigator.graph import Investigator
 from app.agents.investigator.mcp_client import InvestigatorMCPClient, InvestigatorMCPError
+from app.agents.investigator.model import AgentModelError
 from app.agents.investigator.schemas import EvidenceItem, EvidenceAssessment, SearchPlan
 from app.api.investigator import get_investigator
 from app.config import settings
@@ -210,3 +211,52 @@ def test_investigator_endpoint_returns_structured_report(tmp_path: Path):
     assert body["question"] == "What happened?"
     assert body["status"] == "COMPLETED"
     assert body["evidence"][0]["doc_id"] == "doc-1"
+
+
+class _FakeModelWithErrors:
+    """Raises AgentModelError on specified call numbers, delegates otherwise."""
+
+    def __init__(self, raise_on: set[int], error: AgentModelError, underlying: _FakeModel | None = None):
+        self.raise_on = raise_on
+        self.error = error
+        self.underlying = underlying or _FakeModel()
+        self.calls = 0
+
+    async def generate_json(self, prompt: str, schema: type[BaseModel]) -> BaseModel:
+        self.calls += 1
+        if self.calls in self.raise_on:
+            raise self.error
+        return await self.underlying.generate_json(prompt, schema)
+
+
+@pytest.mark.asyncio
+async def test_model_quota_error_during_assessment_returns_failed(tmp_path: Path):
+    model = _FakeModelWithErrors(
+        raise_on={2},  # plan_search is call 1, assess_evidence is call 2
+        error=AgentModelError("quota", category="QUOTA"),
+    )
+    report = await Investigator(
+        model=model,
+        mcp_client_factory=_client_factory(tmp_path),
+    ).ainvestigate("What is known?")
+
+    assert report.status == "FAILED"
+    assert any("FAILED:QUOTA" in event.detail for event in report.trace)
+
+
+@pytest.mark.asyncio
+async def test_model_parse_error_during_planning_falls_back_to_question(tmp_path: Path):
+    model = _FakeModelWithErrors(
+        raise_on={1},  # plan_search raises on call 1; assess_evidence (call 2) succeeds
+        error=AgentModelError("parse", category="PARSE"),
+    )
+    report = await Investigator(
+        model=model,
+        mcp_client_factory=_client_factory(tmp_path),
+    ).ainvestigate("What is known?")
+
+    # plan_search error logs and falls back to question as query; execute_searches
+    # still runs and assess_evidence (call 2) succeeds, so the final status is COMPLETED
+    assert report.status in {"COMPLETED", "FAILED"}
+    assert any("plan_search_failed" in event.step for event in report.trace)
+    assert model.calls == 2

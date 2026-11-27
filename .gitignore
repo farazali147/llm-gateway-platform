@@ -1,6 +1,7 @@
 # Environment
 .env
 .env.local
+.env.example
 
 # IDE
 .idea/
@@ -18,3 +19,20 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+# Local logs, debug outputs, and personal interview notes
+*.log
+*test*.txt
+*-debug.txt
+phase3-*.txt
+rag_folder_context.txt
+security-files.txt
+interview-prep/
+
+# Local logs, debug outputs, and personal interview notes
+*.log
+*test*.txt
+*-debug.txt
+phase3-*.txt
+rag_folder_context.txt
+security-files.txt
+interview-prep/

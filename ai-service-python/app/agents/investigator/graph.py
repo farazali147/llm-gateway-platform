@@ -115,12 +115,13 @@ class Investigator:
                 "trace": trace,
             }
         except Exception as exc:
+            category = getattr(exc, "category", type(exc).__name__)
             error = "Unable to create a safe search plan"
             return {
                 "queries": [state["question"]],
-                "error": str(exc),
+                "error": f"{category}: {error}",
                 "status": InvestigationStatus.FAILED.value,
-                "trace": trace + [_event("plan_search_failed", error)],
+                "trace": trace + [_event("plan_search_failed", f"{category}: {error}")],
             }
 
     async def _execute_searches(self, state: InvestigatorState) -> dict:
@@ -185,12 +186,13 @@ class Investigator:
                 "iteration": next_iteration,
                 "trace": state["trace"] + [_event("evidence_assessed", status)],
             }
-        except Exception:
+        except Exception as exc:
+            category = getattr(exc, "category", type(exc).__name__)
             return {
                 "status": InvestigationStatus.FAILED.value,
                 "gaps": ["Evidence sufficiency could not be assessed safely."],
                 "iteration": state["iteration"] + 1,
-                "trace": state["trace"] + [_event("evidence_assessed", "FAILED")],
+                "trace": state["trace"] + [_event("evidence_assessed", f"FAILED:{category}")],
             }
 
     def _route_after_assessment(self, state: InvestigatorState) -> str:
