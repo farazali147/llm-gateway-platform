@@ -1,0 +1,32 @@
+{
+  "dataset": "onyx-dot-app/EnterpriseRAG-Bench",
+  "target_total": 3000,
+  "actual_total": 3000,
+  "benchmark_questions": 500,
+  "ground_truth_documents": 722,
+  "related_documents": 2278,
+  "missing_ground_truth": 0,
+  "duplicate_document_ids": 4,
+  "selection_method": "ground-truth documents plus relevance-ranked related documents",
+  "selection_signals": [
+    "rare term overlap",
+    "title overlap",
+    "cross-source diversity",
+    "ground-truth vocabulary relevance"
+  ],
+  "source_distribution": {
+    "confluence": 889,
+    "fireflies": 130,
+    "github": 270,
+    "gmail": 241,
+    "google_drive": 262,
+    "hubspot": 141,
+    "jira": 490,
+    "linear": 249,
+    "slack": 328
+  },
+  "selection_distribution": {
+    "related": 2278,
+    "ground_truth": 722
+  }
+}
