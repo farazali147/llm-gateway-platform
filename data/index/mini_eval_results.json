@@ -1,0 +1,510 @@
+{
+  "aggregate": {
+    "sample_size": 20,
+    "completed": 20,
+    "mean_fact_coverage_all": 0.528,
+    "mean_fact_coverage_basic": 0.66,
+    "mean_citation_precision": 0.781,
+    "mean_citation_recall": 0.719,
+    "abstention_accuracy_info_not_found": 0.75,
+    "caveats": [
+      "Fact coverage uses normalized substring matching (>=50% of key words present); not semantic similarity.",
+      "Citation precision/recall map [n] markers to returned sources list by index; sources are top-8 reranked chunks, not verified per-claim.",
+      "Abstention detection uses phrase matching against a fixed list; may miss paraphrase abstentions.",
+      "These are research-eval numbers for a ~20-question sample; not statistically reliable leaderboard scores."
+    ],
+    "scoring_methodology": {
+      "fact_coverage": "For each expected answer_fact, check if >=50% of its key words (len>=3) appear (case-normalized, punct-stripped) in the answer. Score = matched_facts / total_facts.",
+      "citation_correctness": "Parse [n] markers in answer; map n to sources[n-1].doc_id; check overlap with expected_doc_ids. Precision = overlap/cited, Recall = overlap/expected.",
+      "abstention": "Answer is considered abstaining if it contains any phrase from the ABSTAIN_PHRASES list (case-normalized). Correct abstention = abstains on info_not_found questions."
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "qst_0001",
+      "question_type": "basic",
+      "question": "What are the default size limits for file uploads and total request size for the new multipart upload support on the OpenAI-compatible API endpoints?",
+      "answer_snippet": "Based on the evidence, the default size limits for the multipart upload support on the OpenAI-compatible API paths are:\n* **10MiB** per file (`max_file_size`) [1, 2]\n* **50MiB** per request (`max_tota",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_ae068ee4aa9640159427cd941bef0238"
+      ],
+      "answer_facts_count": 2,
+      "fact_coverage": 1.0,
+      "citation": {
+        "cited_indices": [],
+        "cited_doc_ids": [],
+        "overlap_count": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0002",
+      "question_type": "basic",
+      "question": "What is the name of the new metric added so SRE can track when server-side streaming sessions get finalized due to hitting the time limit?",
+      "answer_snippet": "Based on the provided evidence, the new metric added for SRE to track timebox-triggered finalizations is `stream.timebox_finalized` [1].",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_9550250a59e74f1bbd5612480b2e7100"
+      ],
+      "answer_facts_count": 2,
+      "fact_coverage": 1.0,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_9550250a59e74f1bbd5612480b2e7100"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0003",
+      "question_type": "basic",
+      "question": "What are the acceptance criteria for the project introducing an algorithm to generate interactive UI color states and a Kappa-style elevation scale for dense table and grid components?",
+      "answer_snippet": "Based on the provided evidence, the acceptance criteria for developing interactive tone derivatives and the Kappa elevation scale for data grids and tables are:\n\n1. **Token spec:** Produce a stable to",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_3fd6af404fae48e6b8ea5a57875ef78f"
+      ],
+      "answer_facts_count": 6,
+      "fact_coverage": 1.0,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_3fd6af404fae48e6b8ea5a57875ef78f"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0004",
+      "question_type": "basic",
+      "question": "In the meeting about onboarding a SaaS product to Google Cloud Marketplace, what did the GCP team recommend for handling delays where a new subscription entitlement is not immediately available during the customer onboarding flow?",
+      "answer_snippet": "Based on the provided evidence, the GCP team emphasized making the onboarding flow resilient to entitlement propagation delays [3]. Additionally, the evidence notes that onboarding UX must provide ret",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_6c4c1c875e704f09b4d791d64d7bc7e5"
+      ],
+      "answer_facts_count": 6,
+      "fact_coverage": 0.167,
+      "citation": {
+        "cited_indices": [
+          2,
+          3
+        ],
+        "cited_doc_ids": [
+          "dsid_438e745853924b8cb66fd71ec1c6ad2e",
+          "dsid_6c4c1c875e704f09b4d791d64d7bc7e5"
+        ],
+        "overlap_count": 1,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0005",
+      "question_type": "basic",
+      "question": "What failover sequence and recovery targets did MedThink specify for handling an EU region outage, including any limits on how long traffic can shift to the US?",
+      "answer_snippet": "Based on the provided evidence, the documents do not contain the specific failover sequence, recovery targets, or limits specified by MedThink for handling an EU region outage. The evidence mentions a",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_8e838ab6a98f4cbcb672d41f210ff89c"
+      ],
+      "answer_facts_count": 4,
+      "fact_coverage": 0.75,
+      "citation": {
+        "cited_indices": [
+          4
+        ],
+        "cited_doc_ids": [
+          "dsid_8e838ab6a98f4cbcb672d41f210ff89c"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": true,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0006",
+      "question_type": "basic",
+      "question": "In the draft spec about extending a routing policy engine for automated regional failover, what is the proposed priority order for evaluating different failure signals when deciding whether to shift traffic or fail over?",
+      "answer_snippet": "Based on the provided evidence, the fixed signal priority order defined in ADR-042 [5] (and referenced in the program overview [7]) is:\n\n1. **Reachability loss** (authoritative; cross-region probes + ",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_184be937d34a412ab5e61366d54d8ed6"
+      ],
+      "answer_facts_count": 6,
+      "fact_coverage": 0.167,
+      "citation": {
+        "cited_indices": [
+          5,
+          7
+        ],
+        "cited_doc_ids": [
+          "dsid_4f2844ba27d9489d882e1a332db2c618",
+          "dsid_e3e317dbf4ef42239197576caad0f273"
+        ],
+        "overlap_count": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0007",
+      "question_type": "basic",
+      "question": "In a rolling investigation of a model regression on policy-related prompts after a recent deploy, what was the average triage rubric score change between the older baseline build and the newer optimized build in the first comparison run?",
+      "answer_snippet": "Based on the evidence, in the first comparison run between the baseline (`v2026-02-16-quant`) and the new optimized build (`v2026-03-01-opt`), the average triage rubric score changed from a baseline a",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_72ec4a9962ba43e88acd61abbba1052d"
+      ],
+      "answer_facts_count": 3,
+      "fact_coverage": 1.0,
+      "citation": {
+        "cited_indices": [],
+        "cited_doc_ids": [],
+        "overlap_count": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0008",
+      "question_type": "basic",
+      "question": "In the internal shiproom runner notes, what is the target time-to-recover threshold for a verified rollback in staging?",
+      "answer_snippet": "Based on the provided evidence, the target time-to-recover for a verified rollback in staging is less than 10 minutes (< 10m) [1].",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_5fc2dba9f6ac4af2b49b4f546a4298d0"
+      ],
+      "answer_facts_count": 1,
+      "fact_coverage": 1.0,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_5fc2dba9f6ac4af2b49b4f546a4298d0"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0009",
+      "question_type": "basic",
+      "question": "In the EdgePath evaluation email thread, what alternative Year 1 pricing package did Redwood propose instead of matching the competitor's 50 percent first-year discount and migration credit?",
+      "answer_snippet": "Instead of matching the competitor's 50% blanket list cut, Redwood proposed an alternative package featuring:\n- A 12-month commitment (with an option to extend to 24 months with a prepay ladder) [1].\n",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_85deb10a652742baaf28af6149600001"
+      ],
+      "answer_facts_count": 5,
+      "fact_coverage": 1.0,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_85deb10a652742baaf28af6149600001"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0010",
+      "question_type": "basic",
+      "question": "How does the new alerting approach group model-serving requests by the stages they pass through to reduce noisy alerts and speed up root cause analysis?",
+      "answer_snippet": "Based on the provided evidence, the new alerting approach (introduced via the `token_stage_cohort` service) groups model-serving requests by stages in the following ways:\n\n1. **Deterministic Cohort Ke",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_c1a6a71323c04c1ba5445aadea340362"
+      ],
+      "answer_facts_count": 5,
+      "fact_coverage": 1.0,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_c1a6a71323c04c1ba5445aadea340362"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0011",
+      "question_type": "basic",
+      "question": "How long is the validity period for the telemetry driven runbook author certification from the operator training bootcamp?",
+      "answer_snippet": "The validity period for the \"Telemetry-Driven Runbook Author (Redwood)\" certification is 18 months [1].",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_46a4cb87db414e769f2df86f01626948"
+      ],
+      "answer_facts_count": 1,
+      "fact_coverage": 1.0,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_46a4cb87db414e769f2df86f01626948"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0012",
+      "question_type": "basic",
+      "question": "What was identified as the root cause of the intermittent VPN connectivity blackholes and duplicate IP warnings for users on the corporate Wi-Fi in the SF2 building behind a specific edge switch?",
+      "answer_snippet": "Based on the provided evidence, the root cause of the intermittent VPN connectivity blackholes and duplicate IP warnings for users on the corporate Wi-Fi in the SF2 building (behind specific edge swit",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_59cb294da8964683bb165a3bb615df71"
+      ],
+      "answer_facts_count": 4,
+      "fact_coverage": 0.75,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_59cb294da8964683bb165a3bb615df71"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0481",
+      "question_type": "info_not_found",
+      "question": "For the hot-route capacity protection rollout in us-east, which specific enterprise accounts were on the initial allowlist, and what were the exact per-route-group budget values (RPS, estimated TPS, and concurrency) configured for each of those accounts?",
+      "answer_snippet": "Based on the provided evidence, the specific enterprise accounts on the initial allowlist are not mentioned, other than a Slack discussion noting a proposal for \"5 enterprise accts\" [5]. \n\nRegarding t",
+      "sources_returned": 8,
+      "expected_doc_ids": [],
+      "answer_facts_count": 1,
+      "fact_coverage": 0.0,
+      "citation": {
+        "cited_indices": [
+          1,
+          5
+        ],
+        "cited_doc_ids": [
+          "dsid_116f78f1abc743abb7b1def1c7ffe8ef",
+          "dsid_c8d4ec92769d4aa79f61e8b8085f8b1f"
+        ],
+        "overlap_count": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "abstains": true,
+      "abstain_correct": true
+    },
+    {
+      "question_id": "qst_0482",
+      "question_type": "info_not_found",
+      "question": "What exact queue-depth threshold and prefill/decode interleaving-ratio cutoffs are currently configured in production to allow FP8 attention in **decode** on H100 hosted pools (i.e., the scheduler interaction guardrail mentioned in the FP8/INT8 kernel auto-selection heuristics)?",
+      "answer_snippet": "Based on the provided evidence, the exact thresholds are not specified. The documentation states that \"(Exact thresholds are owned by Serving Runtime Scheduling; this ADR requires the gate to exist.)\"",
+      "sources_returned": 8,
+      "expected_doc_ids": [],
+      "answer_facts_count": 1,
+      "fact_coverage": 0.0,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_b188c049f6a640609ec88799d75fdc01"
+        ],
+        "overlap_count": 0,
+        "precision": 0.0,
+        "recall": null
+      },
+      "abstains": false,
+      "abstain_correct": false
+    },
+    {
+      "question_id": "qst_0483",
+      "question_type": "info_not_found",
+      "question": "For the admin activity chronicle's daily Merkle-root anchoring, which public blockchain network do we anchor to and what smart contract address is used, and how should an auditor verify the anchor end-to-end?",
+      "answer_snippet": "Based on the provided evidence, there is no mention of an \"admin activity chronicle,\" daily Merkle-root anchoring, a public blockchain network, or a specific smart contract address used for anchoring.",
+      "sources_returned": 8,
+      "expected_doc_ids": [],
+      "answer_facts_count": 1,
+      "fact_coverage": 0.0,
+      "citation": {
+        "cited_indices": [],
+        "cited_doc_ids": [],
+        "overlap_count": 0,
+        "precision": null,
+        "recall": null
+      },
+      "abstains": true,
+      "abstain_correct": true
+    },
+    {
+      "question_id": "qst_0484",
+      "question_type": "info_not_found",
+      "question": "What is the complete mapping of `billing_tag` → Finance GL code (and cost center owner) used for chargebacks in the Eval Budget Ledger, and where is that mapping source-of-truth maintained?",
+      "answer_snippet": "The provided evidence does not contain information about the mapping of `billing_tag` to Finance GL codes, cost center owners for chargebacks in the \"Eval Budget Ledger\", or where that specific mappin",
+      "sources_returned": 8,
+      "expected_doc_ids": [],
+      "answer_facts_count": 1,
+      "fact_coverage": 0.0,
+      "citation": {
+        "cited_indices": [],
+        "cited_doc_ids": [],
+        "overlap_count": 0,
+        "precision": null,
+        "recall": null
+      },
+      "abstains": true,
+      "abstain_correct": true
+    },
+    {
+      "question_id": "qst_0411",
+      "question_type": "conflicting_info",
+      "question": "On Streamly AI's dedicated pool dp-132-usw, what % of interactive burst credits should be reserved exclusively for priority=high routes?",
+      "answer_snippet": "Based on the provided evidence, 30% of interactive burst credits should be reserved exclusively for priority=high routes (though an initial internal suggestion was 20%) [1].",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_5f3a672da4974781a5577b0f3d4993e9",
+        "dsid_8ffbd9fe82df457ca67d4fbc9ff1090c"
+      ],
+      "answer_facts_count": 5,
+      "fact_coverage": 0.2,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_8ffbd9fe82df457ca67d4fbc9ff1090c"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0412",
+      "question_type": "conflicting_info",
+      "question": "For extraction, what price-normalization correctness is reported at temp=0.0 with strict JSON + canonicalization, and what earlier % is it compared to?",
+      "answer_snippet": "Based on the provided evidence, at Temp=0.0 with strict JSON and canonicalization rules, the price normalization correctness is approximately 96%, compared to approximately 89% without canonicalizatio",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_89c0c31e220c4777b15c3c6ff0eff61d",
+        "dsid_a2bf755670ad44e09b42c11e9d73e5d3"
+      ],
+      "answer_facts_count": 5,
+      "fact_coverage": 0.2,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_a2bf755670ad44e09b42c11e9d73e5d3"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0413",
+      "question_type": "conflicting_info",
+      "question": "Who approves terminating STALE-ORPHAN test instances after the 72h grace window-infra manager or cost-ops?",
+      "answer_snippet": "Based on the evidence, the infra manager updated the grace window guidance from 72 hours to a 5 business day grace window, and approved its use [1, 2]. Priya Desai (cost-ops) approved the termination ",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_6df52fdb96ae4edcb76464738bca3340",
+        "dsid_6df52fdb96ae4edcb76464738bca3340"
+      ],
+      "answer_facts_count": 8,
+      "fact_coverage": 0.125,
+      "citation": {
+        "cited_indices": [
+          2
+        ],
+        "cited_doc_ids": [
+          "dsid_6df52fdb96ae4edcb76464738bca3340"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "abstains": false,
+      "abstain_correct": null
+    },
+    {
+      "question_id": "qst_0414",
+      "question_type": "conflicting_info",
+      "question": "INC-9821: was the degraded GPU node an OOM or intermittent driver/kernel launch stalls?",
+      "answer_snippet": "Based on the evidence, the degraded GPU node experienced intermittent driver/kernel launch stalls rather than a hard OOM [1].",
+      "sources_returned": 8,
+      "expected_doc_ids": [
+        "dsid_5611f05242ae4e6b9ae68d3c3e91bd54",
+        "dsid_0c1f1c83e8d44d2fa3a9f6c7b2d7b9f1"
+      ],
+      "answer_facts_count": 5,
+      "fact_coverage": 0.2,
+      "citation": {
+        "cited_indices": [
+          1
+        ],
+        "cited_doc_ids": [
+          "dsid_0c1f1c83e8d44d2fa3a9f6c7b2d7b9f1"
+        ],
+        "overlap_count": 1,
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      "abstains": false,
+      "abstain_correct": null
+    }
+  ]
+}

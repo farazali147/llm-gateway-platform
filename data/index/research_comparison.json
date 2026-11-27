@@ -1,0 +1,209 @@
+{
+  "aggregate": {
+    "questions_attempted": 5,
+    "questions_with_both_results": 5,
+    "mean_chat_recall": 0.7,
+    "mean_research_recall": 0.733,
+    "mean_recall_delta_research_minus_chat": 0.033,
+    "note": "Research recall = fraction of expected_doc_ids in Investigator evidence items. Chat recall = fraction in returned sources (top-8 reranked chunks, doc-deduplicated). Investigator may return FAILED/BUDGET_EXHAUSTED if Gemini quota is unavailable."
+  },
+  "per_question": [
+    {
+      "question_id": "qst_0341",
+      "question_type": "project_related",
+      "question": "For the Proxima Bank 429 spike after priority routing rollout, what caused the throttling and what temporary policy exception did we apply, and how do we verify it is not burning the enterprise route SLOs?",
+      "expected_doc_ids": [
+        "dsid_1980f45c3fb4455f943a2b030892ae90",
+        "dsid_49fa5cfd95624dbeb6eaa535f9959470"
+      ],
+      "chat": {
+        "sources_count": 5,
+        "doc_ids": [
+          "dsid_5dc49c2fda754b04ae09f952ddba3b70",
+          "dsid_a9b77066c8074e63a007e672ecce0f7a",
+          "dsid_093e4751692f453e913d30e81e264880",
+          "dsid_1980f45c3fb4455f943a2b030892ae90",
+          "dsid_1963dd5060bc42398a1f6f25777ff21d"
+        ],
+        "expected_doc_recall": 0.5
+      },
+      "research": {
+        "status": "COMPLETED",
+        "evidence_count": 20,
+        "unique_doc_ids": [
+          "dsid_1980f45c3fb4455f943a2b030892ae90",
+          "dsid_1963dd5060bc42398a1f6f25777ff21d",
+          "dsid_a9b77066c8074e63a007e672ecce0f7a",
+          "dsid_093e4751692f453e913d30e81e264880",
+          "dsid_49fa5cfd95624dbeb6eaa535f9959470",
+          "dsid_4f0b59f1c83640459247deabe08dbf23",
+          "dsid_67d3cc79b3b147d1a05a0f911eeabdc0",
+          "dsid_f516510cd1884022b3c61ca11f45e06a",
+          "dsid_fcfa836c215844699d796e740a595a2a"
+        ],
+        "expected_doc_recall": 1.0,
+        "model_calls_used": 2
+      },
+      "recall_delta": 0.5
+    },
+    {
+      "question_id": "qst_0342",
+      "question_type": "project_related",
+      "question": "Our Key Management Standard says we must not cache plaintext DEKs, but ADR-007 allows a short-lived in-memory DEK cache. What is the actual policy we should follow, and how should we describe DEK caching and KMS outage behavior in customer-facing rotation materials?",
+      "expected_doc_ids": [
+        "dsid_d64b62cc422c45108871fb097066e6f8",
+        "dsid_610d2c74a60441e886fcc39e351a4176",
+        "dsid_86b915e7a2a3492c82224174383cd9f9",
+        "dsid_377cdf4e378f40bebd7196e3a0ff1c38"
+      ],
+      "chat": {
+        "sources_count": 5,
+        "doc_ids": [
+          "dsid_d64b62cc422c45108871fb097066e6f8",
+          "dsid_377cdf4e378f40bebd7196e3a0ff1c38",
+          "dsid_377018e0a1904ef8a5d7aff8bf0f1a10",
+          "dsid_59b002794f1a4d738b890278509041bb",
+          "dsid_86b915e7a2a3492c82224174383cd9f9"
+        ],
+        "expected_doc_recall": 0.75
+      },
+      "research": {
+        "status": "COMPLETED",
+        "evidence_count": 19,
+        "unique_doc_ids": [
+          "dsid_d64b62cc422c45108871fb097066e6f8",
+          "dsid_b2b4d8dea98e40ee98ae29e09a3f3a4c",
+          "dsid_610d2c74a60441e886fcc39e351a4176",
+          "dsid_86b915e7a2a3492c82224174383cd9f9",
+          "dsid_620102a3964a4ef1969850909f59eeae",
+          "dsid_377018e0a1904ef8a5d7aff8bf0f1a10",
+          "dsid_ba125ad7c02f4ea996fe18d052b91f92",
+          "dsid_59b002794f1a4d738b890278509041bb"
+        ],
+        "expected_doc_recall": 0.75,
+        "model_calls_used": 2
+      },
+      "recall_delta": 0.0
+    },
+    {
+      "question_id": "qst_0343",
+      "question_type": "project_related",
+      "question": "What caused the savings $/day estimates in Optimization Suggestions beta to not match Arkadia Finance billing, and what UI or API changes should we make to prevent this confusion going forward?",
+      "expected_doc_ids": [
+        "dsid_85ee9562e05d457b9e32785343777359",
+        "dsid_ae2e969d0b924ebbb19ab2f5d1b95125",
+        "dsid_fee94d81c032494cbfce8094468f0973"
+      ],
+      "chat": {
+        "sources_count": 4,
+        "doc_ids": [
+          "dsid_ae2e969d0b924ebbb19ab2f5d1b95125",
+          "dsid_85ee9562e05d457b9e32785343777359",
+          "dsid_f49616fec4e442199807cf372a510669",
+          "dsid_fee94d81c032494cbfce8094468f0973"
+        ],
+        "expected_doc_recall": 1.0
+      },
+      "research": {
+        "status": "COMPLETED",
+        "evidence_count": 13,
+        "unique_doc_ids": [
+          "dsid_85ee9562e05d457b9e32785343777359",
+          "dsid_ae2e969d0b924ebbb19ab2f5d1b95125",
+          "dsid_54b7239adb9242b18f96f7dc9687ac7a",
+          "dsid_e0d4adccadb341688564d473a006aa4a"
+        ],
+        "expected_doc_recall": 0.667,
+        "model_calls_used": 2
+      },
+      "recall_delta": -0.333
+    },
+    {
+      "question_id": "qst_0344",
+      "question_type": "project_related",
+      "question": "Do we need to recalculate or annotate Dedicated throughput SLO compliance for streaming-heavy deployments before the streaming double-counting fix, and how should Support handle any credit requests tied to that period?",
+      "expected_doc_ids": [
+        "dsid_e33c122264214846a8b7df7701d31482",
+        "dsid_409618a3958944f9b78362ed7e01bb33",
+        "dsid_a5a5235d973e421c870e11ceea4887ed",
+        "dsid_4b2ac6984bdf4737a18520e158b04453"
+      ],
+      "chat": {
+        "sources_count": 6,
+        "doc_ids": [
+          "dsid_4b2ac6984bdf4737a18520e158b04453",
+          "dsid_8d3429f8881947cea3e7139ad52de6a0",
+          "dsid_e33c122264214846a8b7df7701d31482",
+          "dsid_3bdc824a4a814e9c989f0bfb42af29d0",
+          "dsid_a5a5235d973e421c870e11ceea4887ed",
+          "dsid_1c95b1cb56744efa8adadb9f99834bdc"
+        ],
+        "expected_doc_recall": 0.75
+      },
+      "research": {
+        "status": "COMPLETED",
+        "evidence_count": 20,
+        "unique_doc_ids": [
+          "dsid_4b2ac6984bdf4737a18520e158b04453",
+          "dsid_e33c122264214846a8b7df7701d31482",
+          "dsid_2b5c76a9caf24b958e6b1eb4b06b9f4f",
+          "dsid_bd65a6c525754a4ca79496ddd571ab18",
+          "dsid_5919e8e42fd8408ca69fd33443773da7",
+          "dsid_7f076b464f1a4f9a95584959f3ebbf83",
+          "dsid_a611ef5129c44edb8c9e9ff3b96e85af",
+          "dsid_7a7c04eebb914edab49f734c8e814beb",
+          "dsid_d8f3577836ad4646a404dc043115156d",
+          "dsid_409618a3958944f9b78362ed7e01bb33",
+          "dsid_69055733c7dc464f94a640c7357a30e1",
+          "dsid_f24b8a4870f34c23988db7e2de14e589",
+          "dsid_4be41c2394534fa4a09574afe903c0a0",
+          "dsid_9ed385e1cf774dc88c3765209a6ea4cc",
+          "dsid_aba74574bd4b49f0bd87fee4eb0ad42c",
+          "dsid_df9566737bb5481593149167404bbb38"
+        ],
+        "expected_doc_recall": 0.75,
+        "model_calls_used": 2
+      },
+      "recall_delta": 0.0
+    },
+    {
+      "question_id": "qst_0345",
+      "question_type": "project_related",
+      "question": "For the Trident Financial Private VPC deal, what is our approved stance on US-only data residency and 7-year audit log retention/export, and which evidence pack artifacts should we share (and how) to back it up?",
+      "expected_doc_ids": [
+        "dsid_a9a67d815b07451e90ed8c3d1734d007",
+        "dsid_98d7acbda29a4260a413c8d6da7207a3"
+      ],
+      "chat": {
+        "sources_count": 3,
+        "doc_ids": [
+          "dsid_98d7acbda29a4260a413c8d6da7207a3",
+          "dsid_609b493162e54c8f96c8939f1241eadd",
+          "dsid_a420594b517f4078b25f28b09d7235c5"
+        ],
+        "expected_doc_recall": 0.5
+      },
+      "research": {
+        "status": "COMPLETED",
+        "evidence_count": 20,
+        "unique_doc_ids": [
+          "dsid_98d7acbda29a4260a413c8d6da7207a3",
+          "dsid_52f7a8b4c0d743858970b884a654998a",
+          "dsid_e0b18bcfae5c47779e5792dfe7eb1f39",
+          "dsid_56a1559c43db402b80bbbd0a5588337c",
+          "dsid_fe84ab73df544ee1a5496bb0e70cb654",
+          "dsid_f59a0860f18c49acab904cea19b3a610",
+          "dsid_2cf17070e6eb487ea3820e73c2d336ea",
+          "dsid_44b11e967a5f4029aebb720891f66450",
+          "dsid_609b493162e54c8f96c8939f1241eadd",
+          "dsid_d9702f193090461480911352de3d4e49",
+          "dsid_5d66d8f4c1324c03ae3cff64e6f24a94",
+          "dsid_d726b76df4b84bec831e4f5c553c468a"
+        ],
+        "expected_doc_recall": 0.5,
+        "model_calls_used": 2
+      },
+      "recall_delta": 0.0
+    }
+  ]
+}
