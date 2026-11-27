@@ -23,6 +23,12 @@ public class ChatExceptionHandler {
                 .body(new ChatErrorResponse("AI_SERVICE_UNAVAILABLE", "AI service is currently unavailable"));
     }
 
+    @ExceptionHandler(AIServiceTimeoutException.class)
+    public ResponseEntity<ChatErrorResponse> handleTimeout(AIServiceTimeoutException ex) {
+        return ResponseEntity.status(HttpStatus.GATEWAY_TIMEOUT)
+                .body(new ChatErrorResponse("AI_SERVICE_TIMEOUT", "AI service request timed out"));
+    }
+
     @ExceptionHandler(AIServiceException.class)
     public ResponseEntity<ChatErrorResponse> handleAIServiceError(AIServiceException ex) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

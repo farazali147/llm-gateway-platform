@@ -7,6 +7,7 @@ import com.platform.chat.client.dto.AIAnalystResponse;
 import com.platform.chat.client.dto.AIInvestigatorRequest;
 import com.platform.chat.client.dto.AIInvestigatorResponse;
 import com.platform.chat.exception.AIServiceException;
+import com.platform.chat.exception.AIServiceTimeoutException;
 import com.platform.chat.exception.AIServiceUnavailableException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
@@ -15,6 +16,8 @@ import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.UnknownContentTypeException;
+
+import java.net.SocketTimeoutException;
 
 @Component
 public class AIServiceClientImpl implements AIServiceClient {
@@ -83,7 +86,22 @@ public class AIServiceClientImpl implements AIServiceClient {
                     || e.getCause() instanceof HttpMessageConversionException) {
                 throw new AIServiceException("AI service returned malformed data", e);
             }
+            if (hasCause(e, SocketTimeoutException.class)) {
+                throw new AIServiceTimeoutException("AI service read timed out", e);
+            }
             throw new AIServiceUnavailableException("AI service is unreachable", e);
         }
+    }
+
+    private boolean hasCause(
+            Throwable failure,
+            Class<? extends Throwable> expectedType
+    ) {
+        for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
+            if (expectedType.isInstance(cause)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

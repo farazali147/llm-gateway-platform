@@ -13,6 +13,6 @@ public record AIServiceProperties(
 ) {
     public AIServiceProperties {
         connectTimeout = connectTimeout != null ? connectTimeout : Duration.ofSeconds(3);
-        readTimeout = readTimeout != null ? readTimeout : Duration.ofSeconds(30);
+        readTimeout = readTimeout != null ? readTimeout : Duration.ofSeconds(75);
     }
 }

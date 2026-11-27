@@ -5,5 +5,44 @@ spring:
   profiles:
     active: local
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/enterprise_ai?options=-c%20TimeZone=UTC
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
 server:
   port: 8080
+
+ai-service:
+  base-url: ${AI_SERVICE_BASE_URL:http://127.0.0.1:8000}
+  internal-service-key: ${AI_SERVICE_INTERNAL_KEY:${RAG_INTERNAL_SERVICE_KEY:}}
+  connect-timeout: 3s
+  read-timeout: 75s
+
+jwt:
+  secret: ${JWT_SECRET:change-this-local-secret-key-make-it-long-enough-123456789}
+
+rate-limit:
+  plan-capacities:
+    FREE: 50
+    PRO: 200
+    ENTERPRISE: 1000
+
+  refill-per-second: 0.002314815
+
+  endpoint-costs:
+    "[/api/chat]": 2
+    "[/api/knowledge/upload]": 10
+    "[/api/agents/investigator]": 20
+    "[/api/agents/analyst]": 25
+    "[/api/agents/research]": 45
